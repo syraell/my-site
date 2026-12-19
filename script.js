@@ -1,4 +1,3 @@
-
 const home = document.getElementById("home");
 const photoViewer = document.getElementById("photo-viewer");
 const openCameraButton = document.getElementById("open-camera");
@@ -8,6 +7,7 @@ const photoItems = document.querySelectorAll(".photo-item");
 
 const clock = document.getElementById("clock");
 const timezone = document.getElementById("timezone");
+const weatherIcon = document.getElementById("weather-icon");
 
 function updateClock() {
   const now = new Date();
@@ -25,6 +25,39 @@ function updateClock() {
     timeZone,
     timeZoneName: "short"
   }).formatToParts(now).find(part => part.type === "timeZoneName").value;
+}
+
+async function updateWeather() {
+  try {
+    const response = await fetch(
+      "https://api.open-meteo.com/v1/forecast?latitude=37.3382&longitude=-121.8863&current=weather_code,is_day"
+    );
+
+    if (!response.ok) throw new Error("Weather request failed");
+
+    const data = await response.json();
+    const { weather_code, is_day } = data.current;
+
+    let icon;
+
+    if ([95, 96, 99].includes(weather_code)) {
+      icon = "storm.png";
+    } else if ([71, 73, 75, 77, 85, 86].includes(weather_code)) {
+      icon = "snow.png";
+    } else if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(weather_code)) {
+      icon = "rain.png";
+    } else if ([0, 1].includes(weather_code) && is_day === 0) {
+      icon = "moon.png";
+    } else if ([0].includes(weather_code)) {
+      icon = "sun.png";
+    } else {
+      icon = "cloud.png";
+    }
+
+    weatherIcon.src = `/images/icons/${icon}`;
+  } catch (error) {
+    console.error("Could not update weather:", error);
+  }
 }
 
 function openPhotos() {
@@ -93,6 +126,9 @@ function navigatePhotos(direction) {
 
 updateClock();
 setInterval(updateClock, 1000);
+
+updateWeather();
+setInterval(updateWeather, 30 * 60 * 1000);
 
 openCameraButton.addEventListener("click", openPhotos);
 closePhotosButton.addEventListener("click", closePhotos);

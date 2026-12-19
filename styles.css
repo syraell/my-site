@@ -165,7 +165,7 @@ h1 span {
 
 .airport-divider {
   width: 1px;
-  height: 13px;
+  height: 8px;
   background: var(--border);
 }
 
@@ -173,6 +173,13 @@ h1 span {
   color: var(--blue);
   font-weight: 600;
   letter-spacing: .08em;
+}
+
+.weather-icon {
+  width: 17px;
+  height: 17px;
+  object-fit: contain;
+  opacity: 0.8;
 }
 
 .socials {
