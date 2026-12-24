@@ -28,16 +28,6 @@
             <span id="clock">00:00:00</span>
             <span id="timezone">PST</span>
           </div>
-
-          <div class="local-airport">
-            <span class="airport-divider"></span>
-            <span class="airport-code"> SJC </span>
-            <span class="airport-divider"></span>
-          </div>
-
-          <div class="local-weather">
-            <img id="weather" class="weather-icon" src="/images/icons/sun.png" alt="curren weather">
-          </div>
         </div>
 
         <!--
@@ -104,22 +94,18 @@
     </div>
   </section>
 
-  <section class="reading-viewer" id="reading-viewer" aria-hidden="true">
-    <div class="reading-dialog" role="dialog" aria-modal="true" aria-labelledby="reading-title">
-      <button class="close-button" id="close-reading" aria-label="Close reading list" type="button">
-        <span class="close-x"></span>
-        <span class="close-y"></span>
-      </button>
-      <h2 class="reading-title" id="reading-title">my tbr</h2>
-      <iframe
-        class="reading-embed"
-        src="https://cuboid-soy-9a9.notion.site/ebd//43ad241d7fc280afbb47f7c838dd487c"
-        title="my tbr"
-        loading="lazy"
-        allowfullscreen
-      ></iframe>
-      <a class="reading-fallback" href="https://cuboid-soy-9a9.notion.site/my-tbr-list-43ad241d7fc280afbb47f7c838dd487c?source=copy_link" target="_blank" rel="noopener noreferrer">open the list in Notion ↗</a>
-    </div>
+  <section class="photo-viewer reading-viewer" id="reading-viewer" role="dialog" aria-modal="true" aria-label="my tbr" aria-hidden="true">
+    <button class="close-button" id="close-reading" aria-label="Close reading list" type="button">
+      <span class="close-x"></span>
+      <span class="close-y"></span>
+    </button>
+    <iframe
+      class="reading-embed"
+      src="https://cuboid-soy-9a9.notion.site/ebd//43ad241d7fc280afbb47f7c838dd487c"
+      title="my tbr"
+      loading="lazy"
+      allowfullscreen
+    ></iframe>
   </section>
 
   <script src="script.js"></script>
