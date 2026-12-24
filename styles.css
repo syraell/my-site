@@ -103,31 +103,40 @@ h1 span {
   cursor: pointer;
 }
 
-.reading-link::after {
+.reading-link::before,
+.make-things-link::before {
   content: "";
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 100%;
-  height: 1px;
+  width: 0;
+  height: 1.5px;
+  border-radius: 2px;
   background: var(--blue);
-  transform: scaleX(1);
-  transform-origin: left;
-  transition: transform .3s ease;
+  transition: width .35s ease;
 }
 
-.reading-link:hover {
+.reading-link:hover,
+.make-things-link:hover {
   color: var(--blue);
 }
 
-.reading-link:hover::after {
-  transform: scaleX(0);
-  transform-origin: right;
+.reading-link:hover::before,
+.make-things-link:hover::before {
+  width: 100%;
 }
 
-.reading-link:focus-visible {
+.reading-link:focus-visible,
+.make-things-link:focus-visible {
   outline: 1px solid var(--blue);
   outline-offset: 3px;
+}
+
+.make-things-link {
+  position: relative;
+  display: inline-block;
+  color: var(--ink);
+  text-decoration: none;
 }
 
 .local-info {
