@@ -241,7 +241,6 @@ h1 span {
 .camera-button {
   position: relative;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 15px;
@@ -251,17 +250,25 @@ h1 span {
   transition: transform .3s ease;
 }
 
+.camera-display {
+  position: relative;
+  display: block;
+  width: min(100%, 380px);
+  aspect-ratio: 938 / 618;
+}
+
 .camera-button:hover {
   transform: translateY(-8px) rotate(-2deg);
 }
 
 .camera-image {
-  position: relative;
+  position: absolute;
+  inset: 0;
   z-index: 1;
   display: block;
-  width: min(100%, 380px);
-  height: 290px;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   filter: drop-shadow(0 18px 18px rgba(43, 64, 77, .13));
   transition: filter .3s;
 }
@@ -273,11 +280,10 @@ h1 span {
 .camera-frame {
   position: absolute;
   z-index: 0;
-  top: 52%;
-  left: 40%;
-  width: 70%;
-  height: 70%;
-  transform: translate(-50%, -50%);
+  top: 20%;
+  left: 9%;
+  width: 59%;
+  height: 66%;
   overflow: hidden;
   border-radius: 2px;
   pointer-events: none;
@@ -315,12 +321,70 @@ h1 span {
   transform: translateY(0);
 }
 
+.reading-viewer {
+  position: fixed;
+  inset: 0;
+  z-index: 11;
+  display: grid;
+  place-items: center;
+  padding: 5vh 5vw;
+  background: rgba(30, 45, 54, .38);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .3s, visibility .3s;
+}
+
+.reading-viewer.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.reading-dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(1000px, 100%);
+  height: min(760px, 100%);
+  padding: 30px;
+  border-radius: 4px;
+  background: var(--white);
+  box-shadow: 0 20px 60px rgba(34, 52, 63, .2);
+}
+
+.reading-title {
+  margin: 0 55px 18px 0;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.reading-embed {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 1px solid var(--border);
+  background: var(--white);
+}
+
+.reading-fallback {
+  align-self: flex-end;
+  margin-top: 12px;
+  color: var(--blue);
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.reading-fallback:hover {
+  text-decoration: underline;
+}
+
 .close-button {
   position: absolute;
   top: 28px;
   right: 35px;
-  width: 3.5em;
-  height: 3.5em;
+  width: 2.5em;
+  height: 2.5em;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -339,7 +403,7 @@ h1 span {
 .close-x,
 .close-y {
   position: absolute;
-  width: 1.4em;
+  width: 1.1em;
   height: 2px;
   border-radius: 2px;
   background: var(--blue);
@@ -517,20 +581,27 @@ h1 span {
     gap: 8px;
   }
 
-  .camera-image {
-    height: min(28vh, 190px);
-    width: min(85%, 300px);
-  }
-
-  .camera-frame {
-    width: 25%;
-    height: 25%;
-    top: 49%;
+  .camera-display {
+    width: min(85vw, 300px);
   }
 
   .photo-viewer {
     padding: 70px 18px 24px;
     justify-content: flex-start;
+  }
+
+  .reading-viewer {
+    padding: 12px;
+  }
+
+  .reading-dialog {
+    height: min(760px, 100%);
+    padding: 22px 14px 14px;
+  }
+
+  .reading-title {
+    margin-bottom: 12px;
+    font-size: 22px;
   }
 
   .photo-strip {
@@ -587,8 +658,8 @@ h1 span {
   .close-button {
     top: 16px;
     right: 18px;
-    width: 3em;
-    height: 3em;
+    width: 2.25em;
+    height: 2.25em;
   }
 }
 

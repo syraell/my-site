@@ -8,7 +8,7 @@ hi, i'm serena! this is my personal site with some of my photos
 ### features
 - click digicam to display photos
 - x to close out of photo display
-- click link on "read" to open my notion tbr
+- click "read" to open my notion tbr in an embedded popup
 
 ### how to view
 visit the site at: https://serenani.vercel.app/

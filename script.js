@@ -4,6 +4,9 @@ const openCameraButton = document.getElementById("open-camera");
 const closePhotosButton = document.getElementById("close-camera");
 const photoStrip = document.getElementById("photo-strip");
 const photoItems = document.querySelectorAll(".photo-item");
+const readingViewer = document.getElementById("reading-viewer");
+const openReadingLink = document.getElementById("open-reading");
+const closeReadingButton = document.getElementById("close-reading");
 
 const clock = document.getElementById("clock");
 const timezone = document.getElementById("timezone");
@@ -78,6 +81,18 @@ function closePhotos() {
   photoStrip.classList.remove("has-expanded");
 }
 
+function openReading() {
+  readingViewer.classList.add("open");
+  readingViewer.setAttribute("aria-hidden", "false");
+  closeReadingButton.focus();
+}
+
+function closeReading() {
+  readingViewer.classList.remove("open");
+  readingViewer.setAttribute("aria-hidden", "true");
+  openReadingLink.focus();
+}
+
 function scrollToPhoto(photo) {
   const isMobile = window.matchMedia("(max-width: 700px)").matches;
 
@@ -132,6 +147,16 @@ setInterval(updateWeather, 30 * 60 * 1000);
 
 openCameraButton.addEventListener("click", openPhotos);
 closePhotosButton.addEventListener("click", closePhotos);
+openReadingLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  openReading();
+});
+closeReadingButton.addEventListener("click", closeReading);
+readingViewer.addEventListener("click", (event) => {
+  if (event.target === readingViewer) {
+    closeReading();
+  }
+});
 
 photoItems.forEach((photo) => {
   photo.addEventListener("click", () => {
@@ -151,6 +176,12 @@ document.addEventListener("dragstart", (event) => {
 
 document.addEventListener("keydown", (event) => {
   const photoIsOpen = photoViewer.classList.contains("open");
+  const readingIsOpen = readingViewer.classList.contains("open");
+
+  if (readingIsOpen && event.key === "Escape") {
+    closeReading();
+    return;
+  }
 
   if (!photoIsOpen) return;
 

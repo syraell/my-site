@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#ffffff">
-  <title>Serena Ni</title>
+  <title>serena</title>
   <link rel="icon" type="image/jpeg" href="/images/favicon.jpeg">
   <link rel="apple-touch-icon" href="/images/me.jpeg">
   <link rel="stylesheet" href="styles.css">
@@ -20,7 +20,7 @@
         <p>
           i'm a high school student in the bay area who loves space and cybersecurity.
           i enjoy doing physics, origami, and robotics.
-          in my free time, i like to <a href = "https://cuboid-soy-9a9.notion.site/my-tbr-list-43ad241d7fc280afbb47f7c838dd487c?source=copy_link" class="reading-link" target="_blank" rel="noopener noreferrer"> read </a>, take photos and make things!
+          in my free time, i like to <a href="https://cuboid-soy-9a9.notion.site/my-tbr-list-43ad241d7fc280afbb47f7c838dd487c?source=copy_link" class="reading-link" id="open-reading" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">read</a>, take photos and make things!
         </p>
 
         <div class="local-info">
@@ -49,10 +49,12 @@
       </div>
 
       <button class="camera-button" id="open-camera" aria-label="Open photo collection" type="button">
-        <span class="camera-frame">
-          <img src="/images/me.jpeg" alt="me" class="camera-photo">
+        <span class="camera-display">
+          <span class="camera-frame">
+            <img src="/images/me.jpeg" alt="me" class="camera-photo">
+          </span>
+          <img src="/images/digicam.png" alt="digicam" class="camera-image">
         </span>
-        <img src="/images/digicam.png" alt="digicam" class="camera-image">
       </button>
     </div>
   </main>
@@ -65,7 +67,7 @@
 
     <div class="photo-strip" id="photo-strip">
       <button class="photo-item" data-index="0" type="button">
-        <img src="images/blue-angels.jpg" alt="blue angels at sf fleet week 2026">
+        <img src="images/blueangels.jpg" alt="blue angels at sf fleet week 2026">
         <span class="photo-number">01</span>
         <span class="photo-caption">blue angels at sf fleet week 2026!</span>
       </button>
@@ -99,6 +101,24 @@
         <span class="photo-number">06</span>
         <span class="photo-caption">matchaaaa</span>
       </button>
+    </div>
+  </section>
+
+  <section class="reading-viewer" id="reading-viewer" aria-hidden="true">
+    <div class="reading-dialog" role="dialog" aria-modal="true" aria-labelledby="reading-title">
+      <button class="close-button" id="close-reading" aria-label="Close reading list" type="button">
+        <span class="close-x"></span>
+        <span class="close-y"></span>
+      </button>
+      <h2 class="reading-title" id="reading-title">my tbr</h2>
+      <iframe
+        class="reading-embed"
+        src="https://cuboid-soy-9a9.notion.site/ebd//43ad241d7fc280afbb47f7c838dd487c"
+        title="my tbr"
+        loading="lazy"
+        allowfullscreen
+      ></iframe>
+      <a class="reading-fallback" href="https://cuboid-soy-9a9.notion.site/my-tbr-list-43ad241d7fc280afbb47f7c838dd487c?source=copy_link" target="_blank" rel="noopener noreferrer">open the list in Notion ↗</a>
     </div>
   </section>
 
